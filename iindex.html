@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>EverGarden - Магазин цветов в Бресте</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<style>
+		
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+
+		:root {
+			--primary: #ff66a3;
+			--secondary: #6bcc70;
+			--dark: #2c3e50;
+			--light: #f9f9f9;
+			--gray: #e0e0e0;
+			--shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+		}
+
+		body {
+			background-color: #f5f5f5;
+			color: #333;
+			line-height: 1.6;
+		}
+
+		.container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 0 20px;
+		}
+
+		/* Шапка */
+		header {
+			background-color: white;
+			box-shadow: var(--shadow);
+			position: sticky;
+			top: 0;
+			z-index: 100;
+		}
+
+		.header-top {
+			background-color: var(--dark);
+			color: white;
+			padding: 10px 0;
+			font-size: 14px;
+		}
+
+		.header-top .container {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.work-time {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.work-time i {
+			color: var(--secondary);
+		}
+
+		.location {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.main-header {
+			padding: 20px 0;
+		}
+
+		.main-header .container {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.logo {
+			display: flex;
+			align-items: center;
+			gap: 15px;
+			text-decoration: none;
+		}
+
+		.logo h1 {
+			font-size: 28px;
+			color: var(--primary);
+		}
+
+		.logo span {
+			color: var(--secondary);
+		}
+
+		.logo i {
+			font-size: 32px;
+			color: var(--secondary);
+		}
+
+		nav ul {
+			display: flex;
+			list-style: none;
+			gap: 30px;
+		}
+
+		nav a {
+			text-decoration: none;
+			color: var(--dark);
+			font-weight: 600;
+			transition: color 0.3s;
+		}
+
+		nav a:hover {
+			color: var(--primary);
+		}
+
+		.cart-icon {
+			position: relative;
+			font-size: 24px;
+			color: var(--dark);
+			cursor: pointer;
+		}
+
+		.cart-count {
+			position: absolute;
+			top: -10px;
+			right: -10px;
+			background-color: var(--primary);
+			color: white;
+			font-size: 12px;
+			width: 20px;
+			height: 20px;
+			border-radius: 50%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		/* Герой-секция */
+		.hero {
+			background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("https://i.pinimg.com/474x/27/d1/0b/27d10bd196fe65338afb8a11ae5488ad.jpg?nii=t");
+			background-size: cover;
+			background-position: center;
+			color: white;
+			text-align: center;
+			padding: 120px 30px;
+			margin-bottom: 50px;
+		}
+
+		.hero h2 {
+			font-size: 48px;
+			margin-bottom: 20px;
+		}
+
+		.hero p {
+			font-size: 20px;
+			max-width: 700px;
+			margin: 0 auto 30px;
+		}
+
+		.btn {
+			background-color: var(--primary);
+			color: white;
+			border: none;
+			padding: 15px 30px;
+			font-size: 18px;
+			border-radius: 50px;
+			cursor: pointer;
+			transition: background-color 0.3s, transform 0.3s;
+			font-weight: 600;
+		}
+
+		.btn:hover {
+			background-color: #ff3385;
+			transform: translateY(-3px);
+		}
+
+		/* Букеты */
+		.section-title {
+			text-align: center;
+			margin-bottom: 50px;
+			color: var(--dark);
+		}
+
+		.section-title h2 {
+			font-size: 36px;
+			margin-bottom: 10px;
+		}
+
+		.bouquets {
+			padding: 50px 0;
+		}
+
+		.bouquet-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+			gap: 30px;
+		}
+
+		.bouquet-card {
+			background-color: white;
+			border-radius: 15px;
+			overflow: hidden;
+			box-shadow: var(--shadow);
+			transition: transform 0.3s;
+		}
+
+		.bouquet-card:hover {
+			transform: translateY(-10px);
+		}
+
+		.bouquet-img {
+			height: 250px;
+			overflow: hidden;
+		}
+
+		.bouquet-img img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			transition: transform 0.5s;
+		}
+
+		.bouquet-card:hover .bouquet-img img {
+			transform: scale(1.05);
+		}
+
+		.bouquet-info {
+			padding: 20px;
+		}
+
+		.bouquet-info h3 {
+			font-size: 20px;
+			margin-bottom: 10px;
+			color: var(--dark);
+		}
+
+		.bouquet-info p {
+			color: #666;
+			margin-bottom: 15px;
+			font-size: 14px;
+		}
+
+		.bouquet-price {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.price {
+			font-size: 24px;
+			font-weight: 700;
+			color: var(--primary);
+		}
+
+		.add-to-cart {
+			background-color: var(--secondary);
+			color: white;
+			border: none;
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			cursor: pointer;
+			transition: background-color 0.3s;
+		}
+
+		.add-to-cart:hover {
+			background-color: #5cb85c;
+		}
+
+		/* Корзина */
+		.cart-modal {
+			position: fixed;
+			top: 0;
+			right: -400px;
+			width: 400px;
+			height: 100%;
+			background-color: white;
+			box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+			transition: right 0.5s;
+			z-index: 1000;
+			display: flex;
+			flex-direction: column;
+		}
+
+		.cart-modal.active {
+			right: 0;
+		}
+
+		.cart-header {
+			background-color: var(--dark);
+			color: white;
+			padding: 20px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.cart-header h3 {
+			font-size: 24px;
+		}
+
+		.close-cart {
+			background: none;
+			border: none;
+			color: white;
+			font-size: 24px;
+			cursor: pointer;
+		}
+
+		.cart-items {
+			flex: 1;
+			padding: 20px;
+			overflow-y: auto;
+		}
+
+		.cart-item {
+			display: flex;
+			margin-bottom: 20px;
+			padding-bottom: 20px;
+			border-bottom: 1px solid var(--gray);
+		}
+
+		.cart-item-img {
+			width: 80px;
+			height: 80px;
+			border-radius: 10px;
+			overflow: hidden;
+			margin-right: 15px;
+		}
+
+		.cart-item-img img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		.cart-item-info {
+			flex: 1;
+		}
+
+		.cart-item-info h4 {
+			margin-bottom: 5px;
+			font-size: 16px;
+		}
+
+		.cart-item-controls {
+			display: flex;
+			align-items: center;
+			margin-top: 10px;
+		}
+
+		.quantity-btn {
+			background-color: var(--gray);
+			border: none;
+			width: 30px;
+			height: 30px;
+			border-radius: 50%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			cursor: pointer;
+		}
+
+		.quantity {
+			margin: 0 10px;
+			font-weight: 600;
+		}
+
+		.remove-item {
+			color: #ff4d4d;
+			background: none;
+			border: none;
+			cursor: pointer;
+			margin-left: 10px;
+		}
+
+		.cart-footer {
+			padding: 20px;
+			border-top: 1px solid var(--gray);
+		}
+
+		.cart-total {
+			display: flex;
+			justify-content: space-between;
+			margin-bottom: 20px;
+			font-size: 20px;
+			font-weight: 700;
+		}
+
+		.checkout-btn {
+			width: 100%;
+			padding: 15px;
+			font-size: 18px;
+		}
+
+		/* Оформление заказа */
+		.checkout-modal {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-color: rgba(0, 0, 0, 0.7);
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			z-index: 2000;
+			opacity: 0;
+			visibility: hidden;
+			transition: opacity 0.3s, visibility 0.3s;
+		}
+
+		.checkout-modal.active {
+			opacity: 1;
+			visibility: visible;
+		}
+
+		.checkout-form {
+			background-color: white;
+			width: 90%;
+			max-width: 600px;
+			border-radius: 15px;
+			overflow: hidden;
+			max-height: 90vh;
+			overflow-y: auto;
+		}
+
+		.checkout-header {
+			background-color: var(--dark);
+			color: white;
+			padding: 20px;
+			text-align: center;
+		}
+
+		.checkout-header h3 {
+			font-size: 24px;
+		}
+
+		.close-checkout {
+			position: absolute;
+			top: 20px;
+			right: 20px;
+			background: none;
+			border: none;
+			color: white;
+			font-size: 24px;
+			cursor: pointer;
+		}
+
+		.form-group {
+			padding: 20px;
+		}
+
+		.form-row {
+			display: flex;
+			gap: 20px;
+			margin-bottom: 20px;
+		}
+
+		.form-row .input-group {
+			flex: 1;
+		}
+
+		label {
+			display: block;
+			margin-bottom: 8px;
+			font-weight: 600;
+			color: var(--dark);
+		}
+
+		input,
+		textarea,
+		select {
+			width: 100%;
+			padding: 12px 15px;
+			border: 1px solid var(--gray);
+			border-radius: 8px;
+			font-size: 16px;
+		}
+
+		textarea {
+			resize: vertical;
+			min-height: 100px;
+		}
+
+		.submit-order {
+			width: 100%;
+			margin-top: 20px;
+		}
+
+		/* Панель уведомлений */
+		.notification-panel {
+			position: fixed;
+			bottom: 20px;
+			right: 20px;
+			width: 400px;
+			background-color: white;
+			border-radius: 10px;
+			box-shadow: var(--shadow);
+			z-index: 3000;
+			display: none;
+			overflow: hidden;
+		}
+
+		.notification-panel.active {
+			display: block;
+		}
+
+		.notification-header {
+			background-color: var(--dark);
+			color: white;
+			padding: 15px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.notification-header h3 {
+			font-size: 20px;
+		}
+
+		.close-notification {
+			background: none;
+			border: none;
+			color: white;
+			font-size: 20px;
+			cursor: pointer;
+		}
+
+		.notification-content {
+			padding: 20px;
+			max-height: 300px;
+			overflow-y: auto;
+		}
+
+		.notification-item {
+			padding: 15px;
+			border-bottom: 1px solid var(--gray);
+		}
+
+		.notification-item:last-child {
+			border-bottom: none;
+		}
+
+		.notification-item h4 {
+			color: var(--primary);
+			margin-bottom: 5px;
+		}
+
+		.notification-item p {
+			font-size: 14px;
+			margin-bottom: 5px;
+		}
+
+		.notification-time {
+			font-size: 12px;
+			color: #888;
+		}
+
+		/* Футер */
+		footer {
+			background-color: var(--dark);
+			color: white;
+			padding: 50px 0 20px;
+			margin-top: 50px;
+		}
+
+		.footer-content {
+			display: flex;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			gap: 40px;
+			margin-bottom: 40px;
+		}
+
+		.footer-column h3 {
+			font-size: 20px;
+			margin-bottom: 20px;
+			color: var(--primary);
+		}
+
+		.footer-column ul {
+			list-style: none;
+		}
+
+		.footer-column ul li {
+			margin-bottom: 10px;
+		}
+
+		.footer-column ul li a {
+			color: #ddd;
+			text-decoration: none;
+			transition: color 0.3s;
+		}
+
+		.footer-column ul li a:hover {
+			color: var(--primary);
+		}
+
+		.copyright {
+			text-align: center;
+			padding-top: 20px;
+			border-top: 1px solid #444;
+			color: #aaa;
+			font-size: 14px;
+		}
+
+		/* Адаптивность */
+		@media (max-width: 768px) {
+			.main-header .container {
+				flex-direction: column;
+				gap: 20px;
+			}
+
+			nav ul {
+				gap: 15px;
+			}
+
+			.hero h2 {
+				font-size: 36px;
+			}
+
+			.cart-modal {
+				width: 100%;
+				right: -100%;
+			}
+
+			.form-row {
+				flex-direction: column;
+				gap: 0;
+			}
+
+			.notification-panel {
+				width: calc(100% - 40px);
+			}
+		}
+
+		/* Анимация уведомления о добавлении в корзину */
+		.add-to-cart-notification {
+			position: fixed;
+			top: 100px;
+			right: 20px;
+			background-color: var(--secondary);
+			color: white;
+			padding: 15px 25px;
+			border-radius: 10px;
+			box-shadow: var(--shadow);
+			z-index: 2000;
+			transform: translateX(150%);
+			transition: transform 0.5s;
+		}
+
+		.add-to-cart-notification.show {
+			transform: translateX(0);
+		}
+
+		/* Секция доставки */
+		.delivery-info {
+			padding: 50px 0;
+			background-color: white;
+		}
+
+		.info-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 30px;
+			margin-top: 40px;
+		}
+
+		.info-card {
+			background-color: var(--light);
+			padding: 30px;
+			border-radius: 15px;
+			box-shadow: var(--shadow);
+			text-align: center;
+		}
+
+		.info-card i {
+			font-size: 40px;
+			color: var(--primary);
+			margin-bottom: 20px;
+		}
+
+		.info-card h3 {
+			margin-bottom: 15px;
+			color: var(--dark);
+		}
+	</style>
+</head>
+
+<body>
+	<!-- Шапка -->
+	<header>
+		<div class="header-top">
+			<div class="container">
+				<div class="work-time">
+					<i class="fas fa-clock"></i>
+					<span>Круглосуточно 24/7</span>
+				</div>
+				<div class="location">
+					<i class="fas fa-map-marker-alt"></i>
+					<span>Брест, ул. Цветочная, 15</span>
+				</div>
+			</div>
+		</div>
+		<div class="main-header">
+			<div class="container">
+				<a href="#" class="logo">
+					<i class="fas fa-leaf"></i>
+					<h1>Ever<span>Garden</span></h1>
+				</a>
+				<nav>
+					<ul>
+						<li><a href="#bouquets">Букеты</a></li>
+						<li><a href="#delivery">Доставка</a></li>
+						<li><a href="#about">О нас</a></li>
+						<li><a href="#contacts">Контакты</a></li>
+					</ul>
+				</nav>
+				<div class="cart-icon" id="openCart">
+					<i class="fas fa-shopping-cart"></i>
+					<div class="cart-count">0</div>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Герой-секция -->
+	<section class="hero">
+		<div class="container">
+			<h2>Свежие цветы с доставкой по всей Беларуси</h2>
+			<p>Эксклюзивные букеты на любой вкус и случай. Работаем круглосуточно, доставляем быстро и бережно.</p>
+			<button class="btn" id="viewBouquets">Смотреть букеты</button>
+		</div>
+	</section>
+
+	<!-- Букеты -->
+	<section class="bouquets" id="bouquets">
+		<div class="container">
+			<div class="section-title">
+				<h2>Наши букеты</h2>
+				<p>Только свежие и красивые композиции</p>
+			</div>
+			<div class="bouquet-grid" id="bouquetGrid">
+				<!-- Букеты будут добавлены через JavaScript -->
+			</div>
+		</div>
+	</section>
+
+	<!-- Информация о доставке -->
+	<section class="delivery-info" id="delivery">
+		<div class="container">
+			<div class="section-title">
+				<h2>Доставка по всей Беларуси</h2>
+				<p>Быстрая и надежная доставка в любую точку страны</p>
+			</div>
+			<div class="info-grid">
+				<div class="info-card">
+					<i class="fas fa-shipping-fast"></i>
+					<h3>Быстрая доставка</h3>
+					<p>Доставка по Бресту в течение 2 часов. По другим городам - 1-2 дня.</p>
+				</div>
+				<div class="info-card">
+					<i class="fas fa-phone-alt"></i>
+					<h3>Круглосуточная поддержка</h3>
+					<p>Принимаем заказы 24/7. Наши операторы всегда на связи.</p>
+				</div>
+				<div class="info-card">
+					<i class="fas fa-gift"></i>
+					<h3>Подарочная упаковка</h3>
+					<p>Бесплатная праздничная упаковка для всех букетов.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Корзина -->
+	<div class="cart-modal" id="cartModal">
+		<div class="cart-header">
+			<h3>Корзина</h3>
+			<button class="close-cart" id="closeCart">&times;</button>
+		</div>
+		<div class="cart-items" id="cartItems">
+			<!-- Товары в корзине будут добавлены через JavaScript -->
+			<p class="empty-cart-message" id="emptyCartMessage">Ваша корзина пуста</p>
+		</div>
+		<div class="cart-footer">
+			<div class="cart-total">
+				<span>Итого:</span>
+				<span id="cartTotal">0.00 BYN</span>
+			</div>
+			<button class="btn checkout-btn" id="checkoutBtn">Оформить заказ</button>
+		</div>
+	</div>
+
+	<!-- Оформление заказа -->
+	<div class="checkout-modal" id="checkoutModal">
+		<div class="checkout-form">
+			<div class="checkout-header">
+				<h3>Оформление заказа</h3>
+				<button class="close-checkout" id="closeCheckout">&times;</button>
+			</div>
+			<form id="deliveryForm">
+				<div class="form-group">
+					<div class="form-row">
+						<div class="input-group">
+							<label for="name">ФИО *</label>
+							<input type="text" id="name" name="name" required>
+                        </div>
+							<div class="input-group">
+								<label for="phone">Телефон *</label>
+								<input type="tel" id="phone" name="phone" required>
+                        </div>
+							</div>
+							<div class="form-row">
+								<div class="input-group">
+									<label for="email">Email</label>
+									<input type="email" id="email" name="email">
+                        </div>
+									<div class="input-group">
+										<label for="city">Город *</label>
+										<select id="city" name="city" required>
+                                <option value="">Выберите город</option>
+                                <option value="Брест">Брест</option>
+                                <option value="Минск">Минск</option>
+                                <option value="Гомель">Гомель</option>
+                                <option value="Гродно">Гродно</option>
+                                <option value="Витебск">Витебск</option>
+                                <option value="Могилев">Могилев</option>
+                                <option value="Барановичи">Барановичи</option>
+                                <option value="Пинск">Пинск</option>
+                            </select>
+									</div>
+								</div>
+								<div class="input-group">
+									<label for="address">Адрес доставки *</label>
+									<input type="text" id="address" name="address" required>
+                    </div>
+									<div class="form-row">
+										<div class="input-group">
+											<label for="date">Дата доставки</label>
+											<input type="date" id="date" name="date">
+                        </div>
+											<div class="input-group">
+												<label for="time">Время доставки</label>
+												<select id="time" name="time">
+                                <option value="">Любое время</option>
+                                <option value="9-12">9:00 - 12:00</option>
+                                <option value="12-15">12:00 - 15:00</option>
+                                <option value="15-18">15:00 - 18:00</option>
+                                <option value="18-21">18:00 - 21:00</option>
+                                <option value="21-24">21:00 - 00:00</option>
+                            </select>
+											</div>
+										</div>
+										<div class="input-group">
+											<label for="message">Дополнительные пожелания</label>
+											<textarea id="message" name="message" placeholder="Например: позвонить за час до доставки"></textarea>
+										</div>
+										<button type="submit" class="btn submit-order">Заказать</button>
+									</div>
+			</form>
+		</div>
+	</div>
+
+	<!-- Панель уведомлений (админка) -->
+	<div class="notification-panel" id="notificationPanel">
+		<div class="notification-header">
+			<h3>Новые заказы</h3>
+			<button class="close-notification" id="closeNotification">&times;</button>
+		</div>
+		<div class="notification-content" id="notificationContent">
+			<!-- Уведомления о заказах будут добавлены через JavaScript -->
+			<p class="no-notifications" id="noNotifications">Новых заказов нет</p>
+		</div>
+	</div>
+
+	<!-- Уведомление о добавлении в корзину -->
+	<div class="add-to-cart-notification" id="addToCartNotification">
+		Товар добавлен в корзину!
+	</div>
+
+	<!-- Футер -->
+	<footer id="contacts">
+		<div class="container">
+			<div class="footer-content">
+				<div class="footer-column">
+					<h3>EverGarden</h3>
+					<p>Магазин цветов в Бресте с круглосуточной доставкой по всей Беларуси. Создаем красивые букеты на
+						любой случай.</p>
+				</div>
+				<div class="footer-column">
+					<h3>Контакты</h3>
+					<ul>
+						<li><i class="fas fa-map-marker-alt"></i> г. Брест, ул. Цветочная, 15</li>
+						<li><i class="fas fa-phone"></i> +375 (29) 123-45-67</li>
+						<li><i class="fas fa-envelope"></i> info@evergarden.by</li>
+					</ul>
+				</div>
+				<div class="footer-column">
+					<h3>Время работы</h3>
+					<ul>
+						<li>Круглосуточно 24/7</li>
+						<li>Доставка: 9:00 - 00:00</li>
+					</ul>
+				</div>
+				<div class="footer-column">
+					<h3>Быстрые ссылки</h3>
+					<ul>
+						<li><a href="#bouquets">Букеты</a></li>
+						<li><a href="#delivery">Доставка</a></li>
+						<li><a href="#contacts">Контакты</a></li>
+						<li><a href="#" id="openNotifications">Панель заказов</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="copyright">
+				<p>&copy; 2023 EverGarden. Все права защищены. Цены указаны в белорусских рублях (BYN).</p>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+		// Данные о букетах - теперь с исправленными ссылками на изображения
+        const bouquets = [
+            {
+                id: 1,
+                name: "Нежность",
+                description: "Букет из белых роз и пионов",
+                price: 85.50,
+                image: "https://f-f.flowers/image/cache/catalog/produkt/buket/piony/photo_2024-05-13_16-19-05-700x840.jpg"
+            },
+            {
+                id: 2,
+                name: "Страсть",
+                description: "Композиция из красных роз и лилий",
+                price: 92.00,
+                image: "https://avatars.mds.yandex.net/get-mpic/10077879/2a0000018adda644ac8fceeecedaae5c034d/orig"
+            },
+            {
+                id: 3,
+                name: "Весенний букет",
+                description: "Тюльпаны, гиацинты и ирисы",
+                price: 65.75,
+                image: "https://avatars.mds.yandex.net/i?id=77b9f947acfd9e00593f2857ffd7bf7ba80ab6d8-10356912-images-thumbs&n=13"
+            },
+            {
+                id: 4,
+                name: "Элегантность",
+                description: "Орхидеи, каллы и эвкалипт",
+                price: 120.25,
+                image: "https://boho.md/wp-content/uploads/2021/11/5a65a04709a05aa2ffc83501b565ba48-3.jpeg"
+            },
+            {
+                id: 5,
+                name: "Радость",
+                description: "Подсолнухи, ромашки и герберы",
+                price: 55.90,
+                image: "https://flowers-country.ru/wp-content/uploads/2018/01/buket_s_podsolnuhami_gereberami_romashkami_i_hrizantemoj.jpg"
+            },
+            {
+                id: 6,
+                name: "Романтика",
+                description: "Розовые пионы, розы и гипсофила",
+                price: 78.40,
+                image: "https://content2.flowwow-images.com/data/flowers/524x524/86/1692173831_81905986.jpg"
+            },
+            {
+                id: 7,
+                name: "Классика",
+                description: "Букет из красных и белых роз",
+                price: 89.99,
+                image: "https://cdn1.ozone.ru/s3/multimedia-1-c/c600/7403106252.jpg"
+            },
+            {
+                id: 8,
+                name: "Летний день",
+                description: "Полевые цветы в плетеной корзине",
+                price: 72.30,
+                image: "https://avatars.mds.yandex.net/get-shedevrum/16290763/video_preview_c8ba4e928d6e11f0952b1a9b03f9ba7b_2/orig"
+            },
+            {
+                id: 9,
+                name: "Изысканность",
+                description: "Белые орхидеи и зелень",
+                price: 135.00,
+                image: "https://main-cdn.sbermegamarket.ru/big1/hlr-system/-18/503/582/131/301/536/100064418072b0.jpg"
+            },
+            {
+                id: 10,
+                name: "Сияние",
+                description: "Желтые тюльпаны и нарциссы",
+                price: 68.50,
+                image: "https://i.pinimg.com/474x/e1/6d/5c/e16d5cf9690357d64b351706ee868091.jpg?nii=t"
+            },
+            {
+                id: 11,
+                name: "Небесная лазурь",
+                description: "Голубые гортензии и ирисы",
+                price: 95.75,
+                image: "https://i.pinimg.com/736x/2a/fc/f8/2afcf8dac15b7cd77fe7a886e33b53bf.jpg"
+            },
+            {
+                id: 12,
+                name: "Королевский",
+                description: "Бордовые розы и лилии",
+                price: 110.00,
+                image: "https://klimovsk.marketflowers.ru/upload/iblock/c37/buketizkrasnykhrozililiy.jpg"
+            }
+        ];
+
+        // Инициализация корзины и уведомлений
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+
+        // DOM элементы
+        const cartModal = document.getElementById('cartModal');
+        const checkoutModal = document.getElementById('checkoutModal');
+        const notificationPanel = document.getElementById('notificationPanel');
+        const bouquetGrid = document.getElementById('bouquetGrid');
+        const cartItems = document.getElementById('cartItems');
+        const emptyCartMessage = document.getElementById('emptyCartMessage');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartCount = document.querySelector('.cart-count');
+        const addToCartNotification = document.getElementById('addToCartNotification');
+        const notificationContent = document.getElementById('notificationContent');
+        const noNotifications = document.getElementById('noNotifications');
+
+        // Инициализация сайта
+        document.addEventListener('DOMContentLoaded', function() {
+            // Отображение букетов
+            displayBouquets();
+            
+            // Обновление корзины
+            updateCart();
+            
+            // Обновление уведомлений
+            updateNotifications();
+            
+            // Назначение обработчиков событий
+            setupEventListeners();
+            
+            // Инициализация даты в форме (минимальная дата - сегодня)
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('date');
+            if (dateInput) {
+                dateInput.setAttribute('min', today);
+            }
+        });
+
+        // Отображение букетов на странице
+        function displayBouquets() {
+            if (!bouquetGrid) return;
+            
+            bouquetGrid.innerHTML = '';
+            
+            bouquets.forEach(bouquet => {
+                const bouquetCard = document.createElement('div');
+                bouquetCard.className = 'bouquet-card';
+                bouquetCard.innerHTML = `
+                    <div class="bouquet-img">
+                        <img src="${bouquet.image}" alt="${bouquet.name}" onerror="this.src='https://images.unsplash.com/photo-1557090495-fc9312e77b43?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80'">
+                    </div>
+                    <div class="bouquet-info">
+                        <h3>${bouquet.name}</h3>
+                        <p>${bouquet.description}</p>
+                        <div class="bouquet-price">
+                            <div class="price">${bouquet.price.toFixed(2)} BYN</div>
+                            <button class="add-to-cart" data-id="${bouquet.id}">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                bouquetGrid.appendChild(bouquetCard);
+            });
+        }
+
+        // Назначение обработчиков событий
+        function setupEventListeners() {
+            // Открытие/закрытие корзины
+            const openCartBtn = document.getElementById('openCart');
+            const closeCartBtn = document.getElementById('closeCart');
+            
+            if (openCartBtn) {
+                openCartBtn.addEventListener('click', () => {
+                    cartModal.classList.add('active');
+                });
+            }
+            
+            if (closeCartBtn) {
+                closeCartBtn.addEventListener('click', () => {
+                    cartModal.classList.remove('active');
+                });
+            }
+            
+            // Открытие корзины при нажатии на кнопку "Смотреть букеты"
+            const viewBouquetsBtn = document.getElementById('viewBouquets');
+            if (viewBouquetsBtn) {
+                viewBouquetsBtn.addEventListener('click', () => {
+                    document.getElementById('bouquets').scrollIntoView({behavior: 'smooth'});
+                });
+            }
+            
+            // Добавление товара в корзину с использованием делегирования событий
+            document.addEventListener('click', function(e) {
+                // Проверяем, была ли нажата кнопка добавления в корзину
+                if (e.target.closest('.add-to-cart')) {
+                    const button = e.target.closest('.add-to-cart');
+                    const id = parseInt(button.getAttribute('data-id'));
+                    addToCart(id);
+                }
+                
+                // Увеличение/уменьшение количества товара в корзине
+                if (e.target.closest('.quantity-btn')) {
+                    const button = e.target.closest('.quantity-btn');
+                    const cartItem = button.closest('.cart-item');
+                    if (!cartItem) return;
+                    
+                    const id = parseInt(cartItem.getAttribute('data-id'));
+                    const isIncrease = button.classList.contains('increase');
+                    updateQuantity(id, isIncrease ? 1 : -1);
+                }
+                
+                // Удаление товара из корзины
+                if (e.target.closest('.remove-item')) {
+                    const button = e.target.closest('.remove-item');
+                    const cartItem = button.closest('.cart-item');
+                    if (!cartItem) return;
+                    
+                    const id = parseInt(cartItem.getAttribute('data-id'));
+                    removeFromCart(id);
+                }
+            });
+            
+            // Оформление заказа
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', () => {
+                    if (cart.length > 0) {
+                        cartModal.classList.remove('active');
+                        checkoutModal.classList.add('active');
+                    }
+                });
+            }
+            
+            // Закрытие окна оформления заказа
+            const closeCheckoutBtn = document.getElementById('closeCheckout');
+            if (closeCheckoutBtn) {
+                closeCheckoutBtn.addEventListener('click', () => {
+                    checkoutModal.classList.remove('active');
+                });
+            }
+            
+            // Отправка формы заказа
+            const deliveryForm = document.getElementById('deliveryForm');
+            if (deliveryForm) {
+                deliveryForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    submitOrder();
+                });
+            }
+            
+            // Открытие панели уведомлений
+            const openNotificationsBtn = document.getElementById('openNotifications');
+            if (openNotificationsBtn) {
+                openNotificationsBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    notificationPanel.classList.add('active');
+                });
+            }
+            
+            // Закрытие панели уведомлений
+            const closeNotificationBtn = document.getElementById('closeNotification');
+            if (closeNotificationBtn) {
+                closeNotificationBtn.addEventListener('click', () => {
+                    notificationPanel.classList.remove('active');
+                });
+            }
+            
+            // Плавная прокрутка по якорным ссылкам
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    // Пропускаем ссылки, которые не ведут к существующим элементам
+                    if (href === '#' || href === '#!') return;
+                    
+                    const targetElement = document.querySelector(href);
+                    if (targetElement) {
+                        e.preventDefault();
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Добавление товара в корзину
+        function addToCart(id) {
+            const bouquet = bouquets.find(item => item.id === id);
+            if (!bouquet) return;
+            
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...bouquet,
+                    quantity: 1
+                });
+            }
+            
+            // Сохранение в localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Обновление корзины
+            updateCart();
+            
+            // Показать уведомление
+            showAddToCartNotification();
+        }
+
+        // Обновление количества товара
+        function updateQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            
+            if (item) {
+                item.quantity += change;
+                
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCart();
+                }
+            }
+        }
+
+        // Удаление товара из корзины
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCart();
+        }
+
+        // Обновление отображения корзины
+        function updateCart() {
+            if (!cartItems || !emptyCartMessage || !cartTotal || !cartCount) return;
+            
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                document.getElementById('checkoutBtn').disabled = true;
+            } else {
+                emptyCartMessage.style.display = 'none';
+                document.getElementById('checkoutBtn').disabled = false;
+                
+                let total = 0;
+                
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.setAttribute('data-id', item.id);
+                    cartItem.innerHTML = `
+                        <div class="cart-item-img">
+                            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1557090495-fc9312e77b43?ixlib=rb-4.0.3&auto=format&fit=crop&w=687&q=80'">
+                        </div>
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <div class="cart-item-price">${item.price.toFixed(2)} BYN × ${item.quantity} = ${itemTotal.toFixed(2)} BYN</div>
+                            <div class="cart-item-controls">
+                                <button class="quantity-btn decrease">-</button>
+                                <span class="quantity">${item.quantity}</span>
+                                <button class="quantity-btn increase">+</button>
+                                <button class="remove-item"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                    cartItems.appendChild(cartItem);
+                });
+            }
+            
+            // Обновление общей суммы и счетчика
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = totalPrice.toFixed(2) + ' BYN';
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+        }
+
+        // Показать уведомление о добавлении в корзину
+        function showAddToCartNotification() {
+            if (!addToCartNotification) return;
+            
+            addToCartNotification.classList.add('show');
+            
+            setTimeout(() => {
+                addToCartNotification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Отправка заказа
+        function submitOrder() {
+            const form = document.getElementById('deliveryForm');
+            if (!form) return;
+            
+            const formData = new FormData(form);
+            const orderData = {};
+            
+            // Получение данных из формы
+            for (let [key, value] of formData.entries()) {
+                orderData[key] = value;
+            }
+            
+            // Добавление информации о заказе
+            orderData.items = [...cart];
+            orderData.total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            orderData.date = new Date().toLocaleString('ru-RU');
+            orderData.id = Date.now(); // Уникальный ID заказа
+            
+            // Сохранение заказа в уведомления
+            notifications.unshift(orderData);
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+            
+            // Обновление панели уведомлений
+            updateNotifications();
+            
+            // Очистка корзины
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCart();
+            
+            // Закрытие модального окна и показ сообщения
+            checkoutModal.classList.remove('active');
+            alert('Спасибо за заказ! Мы свяжемся с вами в ближайшее время для подтверждения.');
+            
+            // Сброс формы
+            form.reset();
+            
+            // Обновление минимальной даты
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').setAttribute('min', today);
+        }
+
+        // Обновление панели уведомлений
+        function updateNotifications() {
+            if (!notificationContent || !noNotifications) return;
+            
+            notificationContent.innerHTML = '';
+            
+            if (notifications.length === 0) {
+                noNotifications.style.display = 'block';
+            } else {
+                noNotifications.style.display = 'none';
+                
+                notifications.forEach(notification => {
+                    const notificationItem = document.createElement('div');
+                    notificationItem.className = 'notification-item';
+                    
+                    // Форматирование списка товаров
+                    const itemsList = notification.items.map(item => 
+                        `${item.name} (${item.quantity} × ${item.price.toFixed(2)} BYN)`
+                    ).join(', ');
+                    
+                    notificationItem.innerHTML = `
+                        <h4>Заказ #${notification.id}</h4>
+                        <p><strong>${notification.name}</strong> - ${notification.phone}</p>
+                        <p><strong>Адрес:</strong> ${notification.city}, ${notification.address}</p>
+                        <p><strong>Товары:</strong> ${itemsList}</p>
+                        <p><strong>Итого:</strong> ${notification.total.toFixed(2)} BYN</p>
+                        <div class="notification-time">${notification.date}</div>
+                    `;
+                    
+                    notificationContent.appendChild(notificationItem);
+                });
+            }
+        }
+	</script>
+<!-- Кнопка админа (с паролем) -->
+<script>
+// === СИСТЕМА ЗАКАЗОВ ДЛЯ АДМИНА ===
+
+// 1. ПАРОЛЬ ДОСТУПА (ИЗМЕНИТЕ НА СВОЙ!)
+const ADMIN_PASSWORD = "яналох";
+
+// 2. КНОПКА АДМИНА (скрытая)
+const adminBtn = document.createElement('button');
+adminBtn.innerHTML = '🔐';
+adminBtn.id = 'adminButton';
+adminBtn.title = 'Панель заказов (Alt+A)';
+adminBtn.style.cssText = `
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    background: #ff66a3;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 9999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    opacity: 0.3;
+    transition: opacity 0.3s;
+`;
+adminBtn.onmouseover = () => adminBtn.style.opacity = '1';
+adminBtn.onmouseout = () => adminBtn.style.opacity = '0.3';
+
+// 3. ФУНКЦИЯ ДЛЯ СОХРАНЕНИЯ ЗАКАЗА (исправленная)
+function saveOrderToServer(formData, cartItems) {
+    // Рассчитываем сумму
+    const total = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    
+    // Формируем заказ
+    const order = {
+        id: Date.now(),
+        timestamp: new Date().toLocaleString('ru-RU'),
+        customer: {
+            name: formData.name || 'Не указано',
+            phone: formData.phone || 'Не указано',
+            city: formData.city || '',
+            address: formData.address || '',
+            email: formData.email || ''
+        },
+        items: cartItems.map(item => ({
+            name: item.name || 'Товар',
+            price: item.price || 0,
+            quantity: item.quantity || 1
+        })),
+        total: total,
+        message: formData.message || '',
+        status: 'новый'
+    };
+    
+    console.log('📦 Сохранение заказа:', order);
+    
+    // Сохраняем в localStorage (для текущей сессии)
+    let localOrders = JSON.parse(localStorage.getItem('local_orders')) || [];
+    localOrders.unshift(order);
+    localStorage.setItem('local_orders', JSON.stringify(localOrders));
+    
+    // Показываем уведомление для админа (если он на сайте)
+    if (localStorage.getItem('admin_logged_in') === 'true') {
+        showAdminNotification(order);
+    }
+    
+    // Сохраняем в общий список заказов
+    saveToAllOrders(order);
+    
+    return order;
+}
+
+// 4. СОХРАНЕНИЕ В ОБЩИЙ СПИСОК (симуляция сервера)
+function saveToAllOrders(order) {
+    // Это будет работать на всех устройствах через localStorage
+    // В реальном проекте здесь должен быть AJAX запрос к серверу
+    let allOrders = JSON.parse(localStorage.getItem('evergarden_all_orders')) || [];
+    allOrders.unshift(order);
+    
+    // Сохраняем в localStorage (имитация базы данных)
+    localStorage.setItem('evergarden_all_orders', JSON.stringify(allOrders));
+    
+    console.log('💾 Заказ сохранен в общую базу. Всего заказов:', allOrders.length);
+}
+
+// 5. УВЕДОМЛЕНИЕ ДЛЯ АДМИНА
+function showAdminNotification(order) {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 80px;
+        left: 20px;
+        background: linear-gradient(135deg, #2ed573, #6bcc70);
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        z-index: 10000;
+        max-width: 300px;
+        animation: slideIn 0.5s ease;
+    `;
+    
+    notification.innerHTML = `
+        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+            <div style="font-size: 24px; margin-right: 10px;">🎉</div>
+            <strong>НОВЫЙ ЗАКАЗ!</strong>
+        </div>
+        <div style="font-size: 14px;">
+            <div>👤 ${order.customer.name}</div>
+            <div>📞 ${order.customer.phone}</div>
+            <div>💰 ${order.total.toFixed(2)} BYN</div>
+            <div style="font-size: 12px; margin-top: 5px; opacity: 0.8;">
+                ${new Date().toLocaleTimeString()}
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Анимация
+    if (!document.getElementById('adminNotificationStyles')) {
+        const style = document.createElement('style');
+        style.id = 'adminNotificationStyles';
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(-100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(-100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.5s ease';
+        setTimeout(() => notification.remove(), 500);
+    }, 5000);
+}
+
+// 6. ПАНЕЛЬ АДМИНА С ПАРОЛЕМ
+function openAdminPanel() {
+    const password = prompt("🔐 ВВЕДИТЕ ПАРОЛЬ АДМИНИСТРАТОРА:", "");
+    
+    if (password === null) return;
+    
+    if (password !== ADMIN_PASSWORD) {
+        alert("⛔ НЕВЕРНЫЙ ПАРОЛЬ!");
+        return;
+    }
+    
+    // Сохраняем статус входа
+    localStorage.setItem('admin_logged_in', 'true');
+    
+    // Получаем ВСЕ заказы из всех источников
+    const allOrders = JSON.parse(localStorage.getItem('evergarden_all_orders')) || [];
+    const localOrders = JSON.parse(localStorage.getItem('local_orders')) || [];
+    const notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+    
+    // Объединяем все заказы
+    const combinedOrders = [...allOrders, ...localOrders, ...notifications];
+    
+    // Удаляем дубликаты по ID
+    const uniqueOrders = Array.from(new Map(combinedOrders.map(order => [order.id, order])).values());
+    
+    // Сортируем по дате (новые сверху)
+    uniqueOrders.sort((a, b) => b.id - a.id);
+    
+    // Создаем панель
+    const panel = document.createElement('div');
+    panel.id = 'adminPanel';
+    
+    let ordersHTML = '';
+    
+    if (uniqueOrders.length === 0) {
+        ordersHTML = `
+            <div style="text-align: center; padding: 50px; color: #666;">
+                <div style="font-size: 48px; margin-bottom: 20px;">📭</div>
+                <h3>Заказов нет</h3>
+                <p>Ожидайте заказы от клиентов</p>
+            </div>
+        `;
+    } else {
+        uniqueOrders.forEach((order, index) => {
+            const itemsText = order.items.map(item => 
+                `${item.name} × ${item.quantity}`
+            ).join(', ');
+            
+            ordersHTML += `
+                <div style="
+                    background: ${index % 2 === 0 ? '#f8f9fa' : 'white'};
+                    border-radius: 10px;
+                    padding: 20px;
+                    margin-bottom: 15px;
+                    border-left: 4px solid ${order.status === 'новый' ? '#ff6b81' : '#6bcc70'};
+                ">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                        <div>
+                            <strong style="color: #333; font-size: 18px;">
+                                Заказ #${order.id.toString().slice(-6)}
+                            </strong>
+                            <div style="color: #888; font-size: 12px; margin-top: 5px;">
+                                📅 ${order.timestamp || order.date || 'Дата не указана'}
+                            </div>
+                        </div>
+                        <span style="
+                            background: ${order.status === 'новый' ? '#ff6b81' : '#6bcc70'};
+                            color: white;
+                            padding: 5px 15px;
+                            border-radius: 20px;
+                            font-size: 12px;
+                        ">
+                            ${order.status || 'новый'}
+                        </span>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <p><strong>👤 Клиент:</strong> ${order.customer?.name || order.name || 'Не указано'}</p>
+                        <p><strong>📞 Телефон:</strong> ${order.customer?.phone || order.phone || 'Не указано'}</p>
+                        <p><strong>📍 Адрес:</strong> ${order.customer?.city || ''} ${order.customer?.address || order.address || 'Не указано'}</p>
+                        ${order.customer?.email || order.email ? `<p><strong>📧 Email:</strong> ${order.customer?.email || order.email}</p>` : ''}
+                        <p><strong>🛒 Товары:</strong> ${itemsText}</p>
+                        ${order.message ? `<p><strong>💬 Сообщение:</strong> ${order.message}</p>` : ''}
+                        <p><strong>💰 Сумма:</strong> ${order.total.toFixed(2)} BYN</p>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <button onclick="adminCallCustomer('${order.customer?.phone || order.phone || ''}')" style="
+                            background: #3742fa;
+                            color: white;
+                            border: none;
+                            padding: 8px 15px;
+                            border-radius: 5px;
+                            cursor: pointer;
+                        ">
+                            📞 Позвонить
+                        </button>
+                        
+                        <button onclick="markOrderAsCompleted(${order.id})" style="
+                            background: #2ed573;
+                            color: white;
+                            border: none;
+                            padding: 8px 15px;
+                            border-radius: 5px;
+                            cursor: pointer;
+                        ">
+                            ✅ Выполнено
+                        </button>
+                        
+                        <button onclick="deleteAdminOrder(${order.id})" style="
+                            background: #ff4757;
+                            color: white;
+                            border: none;
+                            padding: 8px 15px;
+                            border-radius: 5px;
+                            cursor: pointer;
+                        ">
+                            🗑️ Удалить
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+    
+    panel.innerHTML = `
+        <div style="
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 10000;
+            overflow-y: auto;
+            padding: 20px;
+        ">
+            <!-- Шапка -->
+            <div style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 30px;
+                padding-bottom: 20px;
+                border-bottom: 2px solid #eee;
+            ">
+                <div>
+                    <h1 style="color: #ff66a3; margin: 0;">EVERGARDEN - ПАНЕЛЬ УПРАВЛЕНИЯ</h1>
+                    <p style="color: #666; margin: 5px 0 0 0;">
+                        Заказов: <strong>${uniqueOrders.length}</strong> | 
+                        Сегодня: <strong>${new Date().toLocaleDateString('ru-RU')}</strong>
+                    </p>
+                </div>
+                
+                <div>
+                    <button onclick="exportAllOrders()" style="
+                        background: #3742fa;
+                        color: white;
+                        border: none;
+                        padding: 10px 20px;
+                        border-radius: 5px;
+                        cursor: pointer;
+                        margin-right: 10px;
+                    ">
+                        📥 Экспорт
+                    </button>
+                    
+                    <button onclick="closeAdminPanel()" style="
+                        background: #ff4757;
+                        color: white;
+                        border: none;
+                        width: 40px;
+                        height: 40px;
+                        border-radius: 50%;
+                        font-size: 20px;
+                        cursor: pointer;
+                    ">
+                        ×
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Статистика -->
+            <div style="
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 20px;
+                border-radius: 10px;
+                margin-bottom: 30px;
+            ">
+                <h3 style="margin-bottom: 15px;">📊 СТАТИСТИКА</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; text-align: center;">
+                    <div>
+                        <div style="font-size: 24px; font-weight: bold;">${uniqueOrders.length}</div>
+                        <div>Всего заказов</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: bold;">
+                            ${uniqueOrders.reduce((sum, order) => sum + (order.total || 0), 0).toFixed(2)} BYN
+                        </div>
+                        <div>Общая сумма</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 24px; font-weight: bold;">
+                            ${uniqueOrders.filter(o => o.status === 'новый').length}
+                        </div>
+                        <div>Новых</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Список заказов -->
+            <div id="adminOrdersList">
+                ${ordersHTML}
+            </div>
+            
+            <!-- Инструкция -->
+            <div style="
+                margin-top: 40px;
+                padding: 20px;
+                background: #f8f9fa;
+                border-radius: 10px;
+                color: #666;
+                font-size: 14px;
+            ">
+                <p><strong>💡 Как использовать:</strong></p>
+                <p>1. Заказы сохраняются даже после закрытия браузера</p>
+                <p>2. Нажмите "📞 Позвонить" для связи с клиентом</p>
+                <p>3. Нажмите "✅ Выполнено" чтобы отметить заказ</p>
+                <p>4. Нажмите "📥 Экспорт" чтобы скачать все заказы</p>
+                <p style="margin-top: 10px; font-size: 12px; color: #888;">
+                    🔒 Пароль доступа: ${ADMIN_PASSWORD}
+                </p>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(panel);
+    document.body.style.overflow = 'hidden';
+}
+
+// 7. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ДЛЯ АДМИНА
+function closeAdminPanel() {
+    const panel = document.getElementById('adminPanel');
+    if (panel) {
+        panel.remove();
+        document.body.style.overflow = 'auto';
+    }
+}
+
+function adminCallCustomer(phone) {
+    if (phone && phone !== 'Не указано' && phone !== '') {
+        alert(`📞 ЗВОНИМ КЛИЕНТУ:\n${phone}\n\n(В реальной системе здесь будет автодозвон)`);
+    } else {
+        alert('Номер телефона не указан');
+    }
+}
+
+function markOrderAsCompleted(orderId) {
+    if (confirm('Пометить заказ как выполненный?')) {
+        // Обновляем статус заказа
+        let allOrders = JSON.parse(localStorage.getItem('evergarden_all_orders')) || [];
+        allOrders = allOrders.map(order => {
+            if (order.id === orderId) {
+                return { ...order, status: 'выполнен' };
+            }
+            return order;
+        });
+        localStorage.setItem('evergarden_all_orders', JSON.stringify(allOrders));
+        
+        alert('Заказ #' + orderId + ' отмечен как выполненный!');
+        
+        // Обновляем панель
+        closeAdminPanel();
+        openAdminPanel();
+    }
+}
+
+function deleteAdminOrder(orderId) {
+    if (confirm('Удалить этот заказ?')) {
+        let allOrders = JSON.parse(localStorage.getItem('evergarden_all_orders')) || [];
+        allOrders = allOrders.filter(order => order.id !== orderId);
+        localStorage.setItem('evergarden_all_orders', JSON.stringify(allOrders));
+        
+        alert('Заказ удален!');
+        
+        // Обновляем панель
+        closeAdminPanel();
+        openAdminPanel();
+    }
+}
+
+function exportAllOrders() {
+    const allOrders = JSON.parse(localStorage.getItem('evergarden_all_orders')) || [];
+    
+    if (allOrders.length === 0) {
+        alert('Нет заказов для экспорта');
+        return;
+    }
+    
+    // Формируем CSV
+    let csv = 'ID;Дата;Имя;Телефон;Адрес;Товары;Сумма;Статус\n';
+    
+    allOrders.forEach(order => {
+        const items = order.items.map(item => 
+            `${item.name} (${item.quantity} шт.)`
+        ).join(', ');
+        
+        csv += `${order.id};${order.timestamp || order.date};${order.customer?.name || order.name};${order.customer?.phone || order.phone};${order.customer?.city || ''} ${order.customer?.address || order.address};"${items}";${order.total};${order.status || 'новый'}\n`;
+    });
+    
+    // Создаем и скачиваем файл
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    
+    link.href = url;
+    link.download = `evergarden_orders_${new Date().toISOString().slice(0,10)}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    alert(`Экспортировано ${allOrders.length} заказов!`);
+}
+
+// 8. ПЕРЕХВАТ ОТПРАВКИ ФОРМЫ ЗАКАЗА
+document.addEventListener('DOMContentLoaded', function() {
+    // Добавляем кнопку админа
+    document.body.appendChild(adminBtn);
+    
+    // Находим форму заказа
+    const orderForm = document.getElementById('deliveryForm');
+    
+    if (orderForm) {
+        // Сохраняем оригинальный обработчик
+        const originalSubmit = orderForm.onsubmit;
+        
+        // Добавляем новый обработчик
+        orderForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Собираем данные формы
+            const formData = new FormData(this);
+            const formDataObj = {};
+            for (let [key, value] of formData.entries()) {
+                formDataObj[key] = value;
+            }
+            
+            // Получаем товары из корзины
+            const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (cartItems.length === 0) {
+                alert('Корзина пуста! Добавьте товары перед оформлением заказа.');
+                return;
+            }
+            
+            // Сохраняем заказ
+            const savedOrder = saveOrderToServer(formDataObj, cartItems);
+            
+            // Очищаем корзину
+            localStorage.removeItem('cart');
+            updateCart(); // Обновляем отображение корзины
+            
+            // Показываем сообщение пользователю
+            alert(`🎉 Спасибо за заказ #${savedOrder.id}!\nМы свяжемся с вами в ближайшее время.`);
+            
+            // Закрываем модальное окно
+            const checkoutModal = document.getElementById('checkoutModal');
+            if (checkoutModal) {
+                checkoutModal.classList.remove('active');
+            }
+            
+            // Сбрасываем форму
+            this.reset();
+            
+            // Вызываем оригинальный обработчик если есть
+            if (originalSubmit) {
+                originalSubmit.call(this, e);
+            }
+        });
+    }
+    
+    // Назначаем обработчик для кнопки админа
+    adminBtn.addEventListener('click', openAdminPanel);
+    
+    // Горячая клавиша Alt+A
+    document.addEventListener('keydown', function(e) {
+        if (e.altKey && e.key === 'a') {
+            e.preventDefault();
+            openAdminPanel();
+        }
+        if (e.key === 'Escape') {
+            closeAdminPanel();
+        }
+    });
+    
+    // Проверяем, был ли админ уже авторизован
+    if (localStorage.getItem('admin_logged_in') === 'true') {
+        console.log('✅ Админ авторизован. Уведомления будут показываться.');
+    }
+});
+
+console.log('✅ Система заказов для админа загружена!');
+console.log('🔐 Пароль админа:', ADMIN_PASSWORD);
+console.log('👉 Нажмите кнопку 🔐 в левом верхнем углу');
+
+</script>
+
+</body>
+</html>
